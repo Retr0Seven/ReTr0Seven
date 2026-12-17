@@ -1,0 +1,161 @@
+{
+  "username": "Retr0Seven",
+  "displayName": "RETRO",
+  "fullName": "Mouad Hassari",
+  "role": "Full-stack developer / IT specialist",
+  "location": "Casablanca · Al Akhawayn University",
+  "bio": "Computer Science and Engineering student working across software, systems and security.",
+  "about": [
+    [
+      "BUILD",
+      "Full-stack apps, e-commerce platforms and dashboards."
+    ],
+    [
+      "SUPPORT",
+      "Over three years in university IT support."
+    ],
+    [
+      "EXPLORE",
+      "Cybersecurity, Linux and networking."
+    ],
+    [
+      "STUDY",
+      "Computer Science and Engineering at AUI."
+    ]
+  ],
+  "stack": [
+    [
+      "TS",
+      "TypeScript"
+    ],
+    [
+      "JS",
+      "JavaScript"
+    ],
+    [
+      "PY",
+      "Python"
+    ],
+    [
+      "NX",
+      "Next.js"
+    ],
+    [
+      "RE",
+      "React"
+    ],
+    [
+      "ND",
+      "Node.js"
+    ],
+    [
+      "TW",
+      "Tailwind"
+    ],
+    [
+      "ZD",
+      "Zod"
+    ],
+    [
+      "PG",
+      "PostgreSQL"
+    ],
+    [
+      "PR",
+      "Prisma"
+    ],
+    [
+      "CH",
+      "Recharts"
+    ],
+    [
+      "NE",
+      "Neon"
+    ],
+    [
+      "LX",
+      "Linux"
+    ],
+    [
+      "VC",
+      "Vercel"
+    ],
+    [
+      "NW",
+      "Networking"
+    ],
+    [
+      "CY",
+      "Cybersecurity"
+    ]
+  ],
+  "projects": [
+    {
+      "title": "RoomPulse",
+      "description": [
+        "Campus IT incident reporting, QR intake,",
+        "staff ticketing and operational analytics."
+      ],
+      "tags": [
+        "Next.js",
+        "PostgreSQL",
+        "Prisma"
+      ],
+      "status": "Campus IT"
+    },
+    {
+      "title": "Developer Portfolio",
+      "url": "https://webme-psi.vercel.app/",
+      "description": [
+        "Projects, experience and contact details."
+      ],
+      "tags": [
+        "Web",
+        "Portfolio"
+      ],
+      "status": "Live site"
+    },
+    {
+      "title": "kriwni",
+      "url": "https://github.com/Retr0Seven/kriwni",
+      "description": [
+        "Hotel booking website built with",
+        "PHP, MySQL and CSS."
+      ],
+      "tags": [
+        "PHP",
+        "MySQL",
+        "CSS"
+      ],
+      "status": "Source code"
+    },
+    {
+      "title": "RETRO Profile",
+      "url": "https://github.com/Retr0Seven/ReTr0Seven",
+      "description": [
+        "Self-generated SVG graphics with daily",
+        "GitHub activity and language updates."
+      ],
+      "tags": [
+        "SVG",
+        "Node.js",
+        "Actions"
+      ],
+      "status": "Source code"
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub repositories",
+      "url": "https://github.com/Retr0Seven?tab=repositories"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/mouad-hassari/"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:md.hassari@gmail.com"
+    }
+  ]
+}
