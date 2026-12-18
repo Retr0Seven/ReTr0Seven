@@ -5,11 +5,13 @@ const config = JSON.parse(await fs.readFile(new URL('config.json', import.meta.u
 const login = encodeURIComponent(config.username);
 const dataDir = new URL('data/', import.meta.url);
 const target = new URL('github.json', dataDir);
+const token = process.env.GITHUB_TOKEN;
 
 async function request(url) {
   const headers = { 'User-Agent': 'retro-profile-cards' };
   if (url.origin === 'https://api.github.com') {
     headers.Accept = 'application/vnd.github+json';
+    if (token) headers.Authorization = 'Bearer ' + token;
   }
   const response = await fetch(url, {
     headers,

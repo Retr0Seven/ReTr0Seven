@@ -25,5 +25,6 @@ bytes. The local snapshot lives in the ignored `profile/data/` directory.
 GitHub Actions. Pushes affecting the profile on `main` or `profile/**` also
 run validation. Only the default branch publishes refreshed graphics, and only
 when the generated files change. Fetching and rendering require no personal
-token. Actions uses its built-in token to commit and push. A failed fetch or
+token. Actions uses its built-in token for REST API rate limits and to commit
+and push. The public contribution calendar is fetched anonymously. A failed fetch or
 validation leaves the published cards in place.
