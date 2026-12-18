@@ -1,7 +1,7 @@
 # RETRO profile cards
 
 Edit `profile/config.json` to change the bio, toolkit, projects and links. The
-header portrait uses the existing artwork in `assets/portrait.txt`. The renderer
+header uses centered animated pixel lettering in both red themes. The renderer
 generates the root README, two SVG themes, and the browser preview.
 
 ```sh
@@ -10,8 +10,9 @@ node profile/render.mjs
 python3 profile/verify.py
 ```
 
-Open `profile/preview.html` to see every card in both themes. The terminal cursor
-blinks three times when motion is enabled.
+Open `profile/preview.html` to see every card in both themes. The RETRO
+lettering reveals once when motion is enabled and stays fully visible
+when reduced motion is requested. No profile image is fetched or rendered.
 
 The refresh reads the trailing 365 days from GitHub's public contribution
 calendar, including any anonymized contributions already visible on the

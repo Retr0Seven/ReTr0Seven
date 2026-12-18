@@ -6,10 +6,9 @@ const root = new URL('../', profile);
 const config = JSON.parse(fs.readFileSync(new URL('config.json', profile), 'utf8'));
 const dataFile = new URL('data/github.json', profile);
 const data = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
-const portrait = fs.readFileSync(new URL('assets/portrait.txt', root), 'utf8').trimEnd().split(/\r?\n/);
 const palettes = {
-  dark: { bg: '#0e1717', panel: '#142422', border: '#274039', text: '#e5f7ef', muted: '#9abfb0', accent: '#65e5ac', levels: ['#1b302a', '#2b6850', '#36a578', '#54c999', '#83f9be'] },
-  light: { bg: '#f3f8f5', panel: '#e5f1e9', border: '#b8d2c1', text: '#132e21', muted: '#426b57', accent: '#087347', levels: ['#dcebe1', '#a6d9b9', '#5ebf8a', '#248657', '#075e38'] },
+  dark: { bg: '#140a0b', panel: '#211113', border: '#2e1a1c', text: '#fbf3ec', muted: '#bda3a0', accent: '#ff5a5e', levels: ['#24100f', '#5a0d12', '#9a1218', '#e1141a', '#ff5a5e'] },
+  light: { bg: '#fbf3ec', panel: '#f5e5df', border: '#ead3cc', text: '#1e0b0c', muted: '#7a5e5a', accent: '#9a0b10', levels: ['#f1e2dd', '#f7c6bf', '#f08a80', '#e1141a', '#9a0b10'] },
 };
 const glyphs = {
   R: '11110 10001 10001 11110 10100 10010 10001',
@@ -22,7 +21,7 @@ const formatter = new Intl.NumberFormat('en-US');
 const format = value => Number.isFinite(value) ? formatter.format(value) : '—';
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-const motion = '<style>@media(prefers-reduced-motion:no-preference){.cursor{animation:blink .7s step-end 3}@keyframes blink{50%{opacity:0}}}</style>';
+const motion = '<style>@media(prefers-reduced-motion:no-preference){.pixel{animation:reveal .5s ease-out both;animation-delay:var(--delay)}@keyframes reveal{from{opacity:.15}to{opacity:1}}}</style>';
 const cards = new Map();
 const square = (x, y, size) => 'M' + x + ' ' + y + 'h' + size + 'v' + size + 'h-' + size + 'z';
 const path = (d, fill, extra = '') => d ? '<path d="' + d + '" fill="' + fill + '"' + extra + '/>' : '';
@@ -50,38 +49,31 @@ function heading(p, label, width) {
   return text(34, 48, label, 32, p.text, 700) + rect(34, 65, width - 68, 2, p.border, 1);
 }
 
-function pixelPortrait(p) {
-  const dimension = 32;
-  const levels = Array(5).fill('');
-  const shades = ' .:-=+*cCsS#%@';
-  const columns = Math.max(...portrait.map(row => row.length));
-  for (let y = 0; y < dimension; y++) {
-    const row = portrait[Math.floor((y + .5) * portrait.length / dimension)] ?? '';
-    for (let x = 0; x < dimension; x++) {
-      const value = Math.max(0, shades.indexOf(row[Math.floor((x + .5) * columns / dimension)]));
-      const level = Math.round(4 * value / (shades.length - 1));
-      if (level > 0) levels[level] += square(41 + x * 8, 41 + y * 8, 7);
-    }
-  }
-  return rect(35, 35, 267, 267, p.panel, 18) + levels.map((d, i) => path(d, p.levels[i])).join('');
-}
-
 function header(p) {
-  const size = 28;
-  const x = 346;
-  const y = 84;
-  let pixels = '';
-  Array.from(config.displayName).forEach((letter, index) => {
+  const columns = config.displayName.length * 6 - 1;
+  const size = Math.min(29, Math.floor(1120 / columns));
+  const x = Math.round((1280 - (columns * size - 3)) / 2);
+  const y = 72;
+  const diagonals = Array(columns + 6).fill('');
+  let grid = '';
+
+  Array.from(config.displayName.toUpperCase()).forEach((letter, index) => {
     glyphs[letter]?.split(' ').forEach((row, r) => {
       Array.from(row).forEach((bit, column) => {
-        if (bit === '1') pixels += square(x + (index * 6 + column) * size, y + r * size, size - 3);
+        const col = index * 6 + column;
+        const pixel = square(x + col * size, y + r * size, size - 3);
+        grid += pixel;
+        if (bit === '1') diagonals[col + r] += pixel;
       });
     });
   });
-  return pixelPortrait(p) + text(x, 56, '@' + config.username, 28, p.muted, 500) +
-    path(pixels, p.accent) + motion +
-    rect(x + config.displayName.length * 6 * size, y + 6 * size, size - 3, size - 3, p.accent, 2, ' class="cursor"') +
-    text(x, 339, config.role, 32, p.text, 600) + text(x, 382, config.location, 28, p.muted);
+
+  const lettering = diagonals.map((d, i) =>
+    path(d, p.accent, ' class="pixel" style="--delay:' + i * 45 + 'ms"')).join('');
+  return motion + text(640, 48, '@' + config.username, 25, p.muted, 500, 'middle') +
+    path(grid, p.levels[0]) + lettering +
+    text(640, 310, config.role, 27, p.text, 600, 'middle') +
+    text(640, 344, config.location, 22, p.muted, 400, 'middle');
 }
 
 function about(p) {
@@ -123,8 +115,8 @@ function stats(p) {
 }
 
 const languageColors = {
-  dark: ['#83f9be', '#40be9f', '#74a8dc', '#d0ad75', '#c9a0d5', '#a2b68a', '#879b95'],
-  light: ['#075e38', '#248657', '#3f82b3', '#9c6d23', '#8d5da3', '#607d42', '#637871'],
+  dark: ['#ff5a5e', '#d0ad75', '#74a8dc', '#78b8ac', '#c9a0d5', '#a2b68a', '#a79b98'],
+  light: ['#9a0b10', '#9c6d23', '#3f82b3', '#34776c', '#8d5da3', '#607d42', '#796c69'],
 };
 
 function languageData() {
@@ -224,7 +216,7 @@ const languageAlt = entries.length ? 'Public repository languages by source byte
 fs.mkdirSync(new URL('cards/', profile), { recursive: true });
 for (const [theme, p] of Object.entries(palettes)) {
   const card = (name, width, height, body, alt) => write(name, theme, p, width, height, body, alt);
-  card('header', 1280, 420, header(p), config.displayName + ' · ' + config.fullName + ', ' + config.role);
+  card('header', 1280, 372, header(p), config.displayName + ' · ' + config.fullName + ', ' + config.role);
   card('about', 1280, 342, about(p), config.about.map(([, message]) => message).join(' '));
   card('stack', 1280, 320, stack(p), 'Toolkit: ' + config.stack.map(([, name]) => name).join(', '));
   card('stats', 630, 407, stats(p), activityAlt);
@@ -280,8 +272,8 @@ const previewSection = theme => {
 };
 save('profile/preview.html', '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
   '<meta name="viewport" content="width=device-width,initial-scale=1"><title>RETRO cards preview</title>' +
-  '<style>body{margin:0;font:16px system-ui;background:#172525}section{max-width:900px;margin:24px auto;padding:20px}' +
-  '.light{color:#132e21;background:#fff}.dark{background:#0d1117;color:#e5f7ef}' +
+  '<style>body{margin:0;font:16px system-ui;background:#211113}section{max-width:900px;margin:24px auto;padding:20px}' +
+  '.light{color:#1e0b0c;background:#fff}.dark{background:#0d1117;color:#fbf3ec}' +
   'img{width:100%;height:auto;display:block;margin:8px 0}p{text-align:center}h2,h3{margin:12px 0}' +
   '.two,.three{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}' +
   '.three{grid-template-columns:repeat(3,minmax(0,1fr))}' +
