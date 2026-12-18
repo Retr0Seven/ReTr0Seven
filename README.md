@@ -16,8 +16,8 @@ Google Cybersecurity Professional Certificate · CS50 Introduction to Cybersecur
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub activity in 365 days: 96 contributions across 33 active days; best 7-day stretch 27; 2 owned public non-fork repositories and 2 stars." src="profile/cards/stats-dark.svg" width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Public repository languages by source bytes: PHP 62.5%, Python 33.9%, CSS 3.6%" src="profile/cards/languages-dark.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub activity in 365 days: 95 contributions across 32 active days; best 7-day stretch 27; 2 owned public non-fork repositories and 2 stars." src="profile/cards/stats-dark.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Public repository languages by source bytes: PHP 46.3%, Python 26.8%, JavaScript 19.3%, HTML 5.0%, CSS 2.7%" src="profile/cards/languages-dark.svg" width="49%"></picture>
 </div>
 
 <div align="center">
