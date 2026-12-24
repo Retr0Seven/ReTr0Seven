@@ -21,7 +21,7 @@ Google Cybersecurity Professional Certificate · CS50 Introduction to Cybersecur
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="365-day contribution calendar. Current streak 7 days. Longest streak 7 days." src="profile/cards/streak-dark.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="365-day contribution calendar. Current streak 0 days. Longest streak 7 days." src="profile/cards/streak-dark.svg" width="100%"></picture>
 </div>
 
 ## Selected projects
