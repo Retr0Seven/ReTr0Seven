@@ -16,7 +16,7 @@ Google Cybersecurity Professional Certificate · CS50 Introduction to Cybersecur
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub activity in 365 days: 180 contributions across 47 active days; best 7-day stretch 72; 2 owned public non-fork repositories and 2 stars." src="profile/cards/stats-dark.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub activity in 365 days: 179 contributions across 46 active days; best 7-day stretch 72; 2 owned public non-fork repositories and 2 stars." src="profile/cards/stats-dark.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Public repository languages by source bytes: PHP 46.4%, Python 26.9%, JavaScript 19.0%, HTML 5.1%, CSS 2.7%" src="profile/cards/languages-dark.svg" width="49%"></picture>
 </div>
 
